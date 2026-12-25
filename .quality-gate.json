@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "max_lines": 800,
+  "findings": {},
+  "file_lines": {},
+  "checks": [
+    "comment-rot",
+    "js-inline-import",
+    "jsx-conditional-zero",
+    "py-inline-import",
+    "suppression",
+    "ts-as-any"
+  ]
+}

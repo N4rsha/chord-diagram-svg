@@ -1,0 +1,61 @@
+{
+  "name": "chord-diagram-svg",
+  "version": "1.0.0",
+  "description": "Zero-dependency SVG chord boxes, 12-TET luthiery fretboards, enharmonic piano voicings, physical fingering validation, ChordPro transposition, capo solver, and Nashville Number System conversion.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "chord-diagram-svg": "./bin/chord-diagram-svg.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "bin",
+    "assets",
+    "CITATION.cff",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "sh scripts/verify.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/N4rsha/chord-diagram-svg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/N4rsha/chord-diagram-svg/issues"
+  },
+  "keywords": [
+    "chord-diagram",
+    "svg",
+    "fretboard",
+    "guitar",
+    "ukulele",
+    "piano",
+    "mandolin",
+    "banjo",
+    "bass",
+    "chordpro",
+    "capo",
+    "luthiery",
+    "nashville-number-system",
+    "music-notation",
+    "music-theory",
+    "typescript"
+  ],
+  "homepage": "https://chordroot.com",
+  "author": "N4rsha",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

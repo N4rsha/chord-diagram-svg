@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its voicing geometry validator, please cite it using this metadata."
+title: "chord-diagram-svg"
+abstract: "Zero-dependency SVG chord boxes, 12-TET luthiery fretboards, enharmonic piano voicings, physical fingering validation, ChordPro transposition, and Nashville Number System conversion."
+type: software
+authors:
+  - alias: "N4rsha"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: "MIT"
+url: "https://chordroot.com"
+repository-code: "https://github.com/N4rsha/chord-diagram-svg"
+keywords:
+  - music-theory
+  - chord-diagrams
+  - luthiery
+  - svg
+  - chordpro
+  - nashville-number-system
