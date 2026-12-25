@@ -1,6 +1,6 @@
 {
   "name": "chord-diagram-svg",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency SVG chord boxes, 12-TET luthiery fretboards, enharmonic piano voicings, physical fingering validation, ChordPro transposition, capo solver, and Nashville Number System conversion.",
   "type": "module",
   "main": "./src/index.js",
@@ -12,12 +12,15 @@
     ".": {
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
-    }
+    },
+    "./astro": "./src/ChordDiagram.astro"
   },
   "files": [
     "src",
     "bin",
     "assets",
+    "jsr.json",
+    ".zenodo.json",
     "CITATION.cff",
     "README.md",
     "LICENSE"
@@ -35,6 +38,9 @@
     "url": "https://github.com/N4rsha/chord-diagram-svg/issues"
   },
   "keywords": [
+    "astro-component",
+    "withastro",
+    "css+ui",
     "chord-diagram",
     "svg",
     "fretboard",
@@ -57,5 +63,13 @@
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "peerDependencies": {
+    "astro": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    }
   }
 }

@@ -1,5 +1,5 @@
 export type Instrument = "guitar" | "ukulele" | "piano" | "mandolin" | "banjo" | "bass";
-export type PresetInstrument = "guitar" | "ukulele" | "piano";
+export type PresetInstrument = Instrument;
 export type FrettedInstrument = Exclude<Instrument, "piano">;
 
 export interface DiagramTheme {
@@ -138,6 +138,9 @@ export declare const VOICINGS: {
   readonly guitar: Readonly<Record<string, FretPreset>>;
   readonly ukulele: Readonly<Record<string, FretPreset>>;
   readonly piano: Readonly<Record<string, PianoPreset>>;
+  readonly mandolin: Readonly<Record<string, FretPreset>>;
+  readonly banjo: Readonly<Record<string, FretPreset>>;
+  readonly bass: Readonly<Record<string, FretPreset>>;
 };
 
 export declare function pcOf(name: string): number;
@@ -164,7 +167,7 @@ export declare function extractChords(text: string): string[];
 export declare function bestCapo(symbols: readonly string[]): CapoRecommendation;
 
 export declare function renderChordProHtml(text: string, options?: ChordProHtmlOptions): string;
-export declare function upgradeChordLinks(root: { querySelectorAll(selector: string): Iterable<unknown> }): number;
+export declare function upgradeChordLinks(root?: { querySelectorAll(selector: string): Iterable<unknown> }): number;
 
 export declare function escapeXml(value: string): string;
 export declare function validateFretboardShape(input: FretSvgInput): void;

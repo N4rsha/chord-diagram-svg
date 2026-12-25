@@ -63,7 +63,7 @@ export function renderChordProHtml(
   return `<section class="chord-sheet">${header}<div class="chord-lyrics">${body}</div></section>`;
 }
 
-export function upgradeChordLinks(root) {
+export function upgradeChordLinks(root = globalThis.document) {
   if (!root || typeof root.querySelectorAll !== "function") {
     throw new TypeError("root must expose querySelectorAll");
   }

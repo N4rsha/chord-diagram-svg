@@ -1,0 +1,29 @@
+---
+import { chordUrl, renderChord } from "./presets.js";
+
+interface Props {
+  instrument?: "guitar" | "ukulele" | "piano" | "mandolin" | "banjo" | "bass";
+  chord: string;
+  mirrored?: boolean;
+  scale?: number;
+  linkVoicing?: boolean;
+  class?: string;
+}
+
+const {
+  instrument = "guitar",
+  chord,
+  mirrored = false,
+  scale = 1,
+  linkVoicing = true,
+  class: className,
+} = Astro.props;
+
+const svg = renderChord(instrument, chord, { mirrored, scale });
+const href = chordUrl(instrument, chord);
+---
+
+<figure class:list={["chord-diagram-card", className]}>
+  <Fragment set:html={svg} />
+  {linkVoicing ? <figcaption><a href={href}>{chord}</a></figcaption> : <figcaption>{chord}</figcaption>}
+</figure>

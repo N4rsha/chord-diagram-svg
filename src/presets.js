@@ -1,4 +1,5 @@
 import { TUNINGS, fretSvg, pcOf, pianoSvg } from "./diagram.js";
+import { EXTRA_SHAPES } from "./extra-voicings.js";
 
 export const CHORD_ROOTS = Object.freeze([
   "C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G", "G#", "Ab", "A", "A#", "Bb", "B",
@@ -203,6 +204,10 @@ function createVoicings() {
   const guitar = {};
   const ukulele = {};
   const piano = {};
+  const mandolin = {};
+  const banjo = {};
+  const bass = {};
+  const extras = { mandolin, banjo, bass };
   for (const root of CHORD_ROOTS) {
     const rootPc = pcOf(root);
     for (const quality of CHORD_QUALITIES) {
@@ -235,12 +240,26 @@ function createVoicings() {
         label: `${root} ${meta.name} on piano`,
         uri: chordUrl("piano", symbol),
       });
+      for (const instrument of ["mandolin", "banjo", "bass"]) {
+        const [frets, fingers, barre] = EXTRA_SHAPES[instrument][`${rootPc}:${quality}`];
+        extras[instrument][symbol] = freezeEntry({
+          frets: [...frets],
+          fingers: [...fingers],
+          barre,
+          rootPc,
+          label: `${root} ${meta.name} on ${instrument}`,
+          uri: chordUrl(instrument, symbol),
+        });
+      }
     }
   }
   return Object.freeze({
     guitar: Object.freeze(guitar),
     ukulele: Object.freeze(ukulele),
     piano: Object.freeze(piano),
+    mandolin: Object.freeze(mandolin),
+    banjo: Object.freeze(banjo),
+    bass: Object.freeze(bass),
   });
 }
 
@@ -260,7 +279,7 @@ export function renderChord(instrument, symbol, options = {}) {
   }
   const table = VOICINGS[instrument];
   if (!table) {
-    throw new RangeError(`preset voicings support guitar, ukulele, or piano (got ${String(instrument)})`);
+    throw new RangeError(`preset voicings support guitar, ukulele, piano, mandolin, banjo, or bass (got ${String(instrument)})`);
   }
   const { root, quality } = parseChordSymbol(symbol);
   const preset = table[`${root}${quality}`];

@@ -39,6 +39,57 @@ test("upgradeChordLinks appends inline SVGs into matching anchors without removi
   assert.equal(upgradeChordLinks(root), 0);
 });
 
+test("upgradeChordLinks renders mandolin, banjo, and bass presets", () => {
+  const cases = [
+    ["mandolin:G", "G major on mandolin"],
+    ["banjo:C", "C major on banjo"],
+    ["bass:Am", "A minor on bass"],
+  ];
+  for (const [spec, label] of cases) {
+    const anchor = {
+      innerHTML: spec,
+      dataset: { chord: spec },
+      getAttribute(name) {
+        return name === "data-chord" ? spec : null;
+      },
+    };
+    const root = {
+      querySelectorAll(sel) {
+        return sel === "a[data-chord]" ? [anchor] : [];
+      },
+    };
+    assert.equal(upgradeChordLinks(root), 1);
+    assert.match(anchor.innerHTML, /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.match(anchor.innerHTML, new RegExp(`aria-label="${label}"`));
+    assert.equal(anchor.dataset.chordUpgraded, "true");
+  }
+});
+
+test("upgradeChordLinks defaults to globalThis.document and rejects null root", () => {
+  const anchor = {
+    innerHTML: "C chord",
+    dataset: { chord: "guitar:C" },
+    getAttribute(name) {
+      return name === "data-chord" ? "guitar:C" : null;
+    },
+  };
+  const hadDocument = Object.prototype.hasOwnProperty.call(globalThis, "document");
+  const previous = globalThis.document;
+  globalThis.document = {
+    querySelectorAll(sel) {
+      return sel === "a[data-chord]" ? [anchor] : [];
+    },
+  };
+  try {
+    assert.equal(upgradeChordLinks(), 1);
+    assert.equal(anchor.dataset.chordUpgraded, "true");
+  } finally {
+    if (hadDocument) globalThis.document = previous;
+    else delete globalThis.document;
+  }
+  assert.throws(() => upgradeChordLinks(null), TypeError);
+});
+
 test("CLI supports render, nashville, transpose --capo, and lint exit codes", () => {
   const svg = execFileSync(process.execPath, [CLI, "render", "ukulele", "G7"], { encoding: "utf8" });
   assert.match(svg, /^<svg /);

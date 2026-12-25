@@ -5,6 +5,8 @@ import * as publicApi from "../src/index.js";
 import {
   CHORD_QUALITIES,
   CHORD_ROOTS,
+  INSTRUMENTS,
+  TUNINGS,
   VOICINGS,
   bestCapo,
   chordSlug,
@@ -14,22 +16,52 @@ import {
   renderChord,
   transposeSymbol,
   transposeText,
+  validateFretboardShape,
 } from "../src/index.js";
 
-test("all 510 built-in presets across guitar, ukulele, and piano validate and render SVG", () => {
+test("all 1020 built-in presets across all six instruments are frozen, validate, and render SVG", () => {
   let total = 0;
-  for (const instrument of ["guitar", "ukulele", "piano"]) {
+  for (const instrument of INSTRUMENTS) {
     for (const root of CHORD_ROOTS) {
       for (const quality of CHORD_QUALITIES) {
         const symbol = `${root}${quality}`;
+        const preset = VOICINGS[instrument][symbol];
+        assert.equal(Object.isFrozen(preset), true);
+        if (preset.frets) {
+          assert.equal(Object.isFrozen(preset.frets), true);
+          assert.equal(Object.isFrozen(preset.fingers), true);
+        }
         const svg = renderChord(instrument, symbol);
         assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
-        assert.match(VOICINGS[instrument][symbol].uri, /^https:\/\/chordroot\.com\//);
+        assert.match(preset.uri, /^https:\/\/chordroot\.com\//);
         total++;
       }
     }
   }
-  assert.equal(total, 510);
+  assert.equal(total, 1020);
+});
+
+test("mandolin, banjo, and bass presets pass validateFretboardShape and render valid SVG", () => {
+  for (const instrument of ["mandolin", "banjo", "bass"]) {
+    assert.equal(Object.keys(VOICINGS[instrument]).length, 170);
+    for (const root of CHORD_ROOTS) {
+      for (const quality of CHORD_QUALITIES) {
+        const symbol = `${root}${quality}`;
+        const preset = VOICINGS[instrument][symbol];
+        validateFretboardShape({
+          frets: preset.frets,
+          fingers: preset.fingers,
+          barre: preset.barre,
+          open: TUNINGS[instrument].open,
+          rootPc: preset.rootPc,
+          label: preset.label,
+        });
+        const svg = renderChord(instrument, symbol);
+        assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+        assert.match(svg, new RegExp(`aria-label="${preset.label}"`));
+      }
+    }
+  }
 });
 
 test("piano voicings preserve true enharmonic key spelling", () => {
@@ -55,9 +87,15 @@ test("chordSlug and chordUrl map enharmonic aliases to live canonical routes", (
   assert.equal(chordSlug("Caug"), "c-augmented");
   assert.equal(chordSlug("Db"), "c-sharp-major");
   assert.equal(chordUrl("ukulele", "G7"), "https://chordroot.com/ukulele/chords/g-7/");
+  assert.equal(chordUrl("mandolin", "G"), "https://chordroot.com/mandolin/chords/g-major/");
+  assert.equal(chordUrl("banjo", "C"), "https://chordroot.com/banjo/chords/c-major/");
+  assert.equal(chordUrl("bass", "Am"), "https://chordroot.com/bass/chords/a-minor/");
 
   assert.throws(() => chordUrl("theremin", "C"), RangeError);
-  assert.throws(() => renderChord("mandolin", "C"), RangeError);
+  assert.throws(
+    () => renderChord("theremin", "C"),
+    (err) => err instanceof RangeError && /guitar, ukulele, piano, mandolin, banjo, or bass/.test(err.message),
+  );
   assert.throws(() => renderChord("guitar", "Hmaj9"), RangeError);
 });
 

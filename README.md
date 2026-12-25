@@ -22,7 +22,7 @@ Most chord libraries assume a 6-string right-handed guitar, draw equal-width fre
 
 When we ran `validateFretboardShape` across the `3,283` guitar and ukulele voicings in a widely cloned open chord dataset (`chords-db`), `294` shapes (`9.0%`, including `11.8%` on guitar) failed basic physical invariants such as a full barre crossing an open string or a single finger assigned to two distinct non-barre frets.
 
-`chord-diagram-svg` validates every shape at render time and ships `510` verified presets (`17` enharmonic roots across `10` chord qualities for guitar, ukulele, and piano), standard tunings and wood palettes for `6` instruments (guitar, ukulele, piano, mandolin, banjo, bass), logarithmic `1 - 2^(-k/12)` luthiery fret spacing, ChordPro transposition with optimal guitar capo selection, and bidirectional Nashville Number System conversion.
+`chord-diagram-svg` validates every shape at render time and ships `1,020` verified presets (`17` enharmonic roots across `10` chord qualities for all `6` instruments: guitar, ukulele, piano, mandolin, banjo, and bass), standard tunings and wood palettes, logarithmic `1 - 2^(-k/12)` luthiery fret spacing, ChordPro transposition with optimal guitar capo selection, and bidirectional Nashville Number System conversion.
 
 ## Installation
 
@@ -114,6 +114,20 @@ For static blogs, CMS posts, or newsletters, `upgradeChordLinks` turns standard 
 </script>
 ```
 
+### Astro SSR component
+
+For Astro sites, the optional `chord-diagram-svg/astro` export renders the same chord card on the server with zero client JavaScript and links the caption to the canonical chord page by default:
+
+```astro
+---
+import ChordDiagram from "chord-diagram-svg/astro";
+---
+
+<ChordDiagram instrument="mandolin" chord="G" />
+<ChordDiagram instrument="bass" chord="Am" scale={0.85} mirrored />
+<ChordDiagram instrument="banjo" chord="C" linkVoicing={false} class="inline-card" />
+```
+
 ## Command-Line Interface
 
 ```bash
@@ -144,7 +158,7 @@ npx chord-diagram-svg lint '{"frets":[1,3,3,0,1,1],"fingers":[1,3,4,null,1,1],"b
 
 | Export | Purpose |
 |---|---|
-| `renderChord(instrument, symbol, options?)` | Render one of `510` built-in `guitar`, `ukulele`, or `piano` presets |
+| `renderChord(instrument, symbol, options?)` | Render one of `1,020` built-in presets for `guitar`, `ukulele`, `piano`, `mandolin`, `banjo`, or `bass` |
 | `fretSvg(input)` | Vertical chord box for `2..12` strings with barre, fret offset, and `mirrored` left-handed mode |
 | `pianoSvg(input)` | `24`-key or `36`-key keyboard diagram with enharmonic note labels |
 | `fretboardSvg(input)` | `12-TET` horizontal luthiery neck (`1 - 2^(-k/12)`) with inlay markers and string gauge taper |
