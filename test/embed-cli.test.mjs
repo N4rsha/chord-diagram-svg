@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { renderChordProHtml, upgradeChordLinks } from "../src/index.js";
 
-const CLI = resolve(import.meta.dirname, "../bin/chord-diagram-svg.js");
+const CLI = fileURLToPath(new URL("../bin/chord-diagram-svg.js", import.meta.url));
 
 test("renderChordProHtml renders SVG chord strip, canonical links, and escapes unsafe markup", () => {
   const html = renderChordProHtml("[Verse 1]\n[Am]Hello <script>alert(1)</script> [F]world & [C]friends", {

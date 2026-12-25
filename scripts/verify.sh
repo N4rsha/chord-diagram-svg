@@ -12,9 +12,9 @@ if [ -x "$HOME/.claude/bin/quality-gate" ]; then
   "$HOME/.claude/bin/quality-gate" --root .
 fi
 
-if grep -RInE 'Claude|Anthropic|OpenAI|ChatGPT|DeepSeek|Gemini|Gemma|Antigravity|Codex|Co-Authored-By|oaicite|turn0search0|contentReference' \
+if grep -RInE 'import\.meta\.dirname|Claude|Anthropic|OpenAI|ChatGPT|DeepSeek|Gemini|Gemma|Antigravity|Codex|Co-Authored-By|oaicite|turn0search0|contentReference' \
   src bin test README.md package.json CITATION.cff .github 2>/dev/null; then
-  echo "verify: banned signature token detected" >&2
+  echo "verify: banned Node20-only or signature token detected" >&2
   exit 1
 fi
 

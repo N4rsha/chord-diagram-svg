@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import test from "node:test";
 import * as publicApi from "../src/index.js";
 import {
@@ -87,7 +86,7 @@ test("transposeSymbol, transposeText, extractChords, and bestCapo handle real sh
 });
 
 test("TypeScript declarations cover 100% of runtime exports", () => {
-  const dts = readFileSync(resolve(import.meta.dirname, "../src/index.d.ts"), "utf8");
+  const dts = readFileSync(new URL("../src/index.d.ts", import.meta.url), "utf8");
   for (const name of Object.keys(publicApi)) {
     assert.match(dts, new RegExp(`\\b${name}\\b`), `missing ${name} in src/index.d.ts`);
   }
