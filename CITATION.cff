@@ -5,7 +5,7 @@ abstract: "Zero-dependency SVG chord boxes, 12-TET luthiery fretboards, enharmon
 type: software
 authors:
   - alias: "N4rsha"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-25"
 license: "MIT"
 url: "https://chordroot.com"

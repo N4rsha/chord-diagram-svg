@@ -14,13 +14,7 @@
   "related_identifiers": [
     {
       "identifier": "https://chordroot.com",
-      "relation": "isSupplementTo",
-      "resource_type": "interactive-resource"
-    },
-    {
-      "identifier": "https://github.com/N4rsha/chord-diagram-svg",
-      "relation": "isSupplementTo",
-      "resource_type": "software"
+      "relation": "isSupplementTo"
     }
   ]
 }

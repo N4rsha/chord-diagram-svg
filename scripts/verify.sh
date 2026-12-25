@@ -18,6 +18,19 @@ if grep -RInE 'import\.meta\.dirname|Claude|Anthropic|OpenAI|ChatGPT|DeepSeek|Ge
   exit 1
 fi
 
+node -e '
+const fs = require("node:fs");
+const z = JSON.parse(fs.readFileSync(".zenodo.json", "utf8"));
+const validTypes = new Set(["software","dataset","other","publication","publication-softwaredocumentation","publication-article","image","image-diagram","lesson","workflow","model"]);
+if (z.upload_type && !validTypes.has(z.upload_type)) {
+  throw new Error("Invalid Zenodo upload_type: " + z.upload_type);
+}
+for (const r of z.related_identifiers || []) {
+  if (r.resource_type && !validTypes.has(r.resource_type)) {
+    throw new Error("Invalid Zenodo related_identifiers.resource_type: " + r.resource_type);
+  }
+}
+'
 node --test test/*.test.mjs
 node bin/chord-diagram-svg.js render guitar C >/dev/null
 echo "verify: ok"
